@@ -1,0 +1,5 @@
+# Build de imágenes
+# Fecha: 2026-12-01 20:17:25
+# Commit: cde385f
+# Comando: docker compose build
+

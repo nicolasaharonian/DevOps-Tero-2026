@@ -1,0 +1,13 @@
+Corrida del 2026-12-01 20:17:36 - commit cde385f
+
+OK     Gitleaks
+FALLA  Semgrep  (ver 02_semgrep.txt)
+FALLA  Trivy dependencias  (ver 03_trivy-fs.txt)
+FALLA  Build de imágenes  (ver 04_build.txt)
+OK     Trivy imagen catalog
+OK     Trivy imagen orders
+OK     Trivy imagen ui
+OK     Trivy imagen admin
+OK     Trivy imagen carts
+FALLA  Trivy imagen checkout  (ver 05_trivy-image_checkout.txt)
+OK     Newman
