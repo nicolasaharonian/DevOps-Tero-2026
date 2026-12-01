@@ -140,10 +140,21 @@ docker inspect --format '{{.Config.User}}' devops-tero-2026-catalog
 
 Las imágenes distroless no tienen shell ni el comando `whoami`, por eso el usuario se verifica con `docker inspect`. Que no se pueda abrir una shell dentro del contenedor es parte de la mejora de seguridad.
 
-| Servicio | Uso en disco (antes → después) | Tamaño de imagen (antes → después) | Usuario |
-|---|---|---|---|
-| catalog | 2,26 GB → <!-- COMPLETAR --> | 570 MB → <!-- COMPLETAR --> | root → nonroot |
-| orders | 2,03 GB → <!-- COMPLETAR --> | 499 MB → <!-- COMPLETAR --> | root → nonroot |
+Resultado (medido el 01/12/2026):
+
+```
+devops-tero-2026-catalog:latest   3ab822da2d27   59.7MB   18.6MB
+devops-tero-2026-orders:latest    7d51ce914b30   50.1MB   15.4MB
+nonroot:nonroot
+nonroot:nonroot
+```
+
+| Servicio | Uso en disco (antes → después) | Tamaño de imagen (antes → después) | Reducción | Usuario |
+|---|---|---|---|---|
+| catalog | 2,26 GB → 59,7 MB | 570 MB → 18,6 MB | 97 % | root → nonroot |
+| orders | 2,03 GB → 50,1 MB | 499 MB → 15,4 MB | 97 % | root → nonroot |
+
+Las imágenes finales son unas 30 veces más chicas: pasan de cientos de MB a menos de 20 MB, porque solo contienen el binario compilado sobre una base distroless. Además de ocupar menos, se descargan más rápido en cada despliegue en ECS y tienen muchos menos paquetes que puedan tener vulnerabilidades.
 
 Captura: `docs/evidencia/docker-go-despues.png` <!-- COMPLETAR: subir la captura al repo -->
 
