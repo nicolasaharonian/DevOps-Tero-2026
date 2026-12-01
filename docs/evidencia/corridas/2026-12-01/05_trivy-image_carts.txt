@@ -1,0 +1,17 @@
+# Trivy imagen carts
+# Fecha: 2026-12-01 20:24:38
+# Commit: 2af653a
+# Comando: docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v /home/briccardi/Documents/DevOps/Obligatorio/DevOps-Tero-2026:/src -v trivy-cache:/root/.cache/ aquasec/trivy:0.57.0 image --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 --ignorefile /src/.trivyignore devops-tero-2026-carts
+
+2026-12-01T23:24:39Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-01T23:24:39Z	INFO	Detected OS	family="debian" version="13.7"
+2026-12-01T23:24:39Z	INFO	[debian] Detecting vulnerabilities...	os_version="13" pkg_num=87
+2026-12-01T23:24:39Z	INFO	Number of language-specific files	num=1
+2026-12-01T23:24:39Z	INFO	[python-pkg] Detecting vulnerabilities...
+2026-12-01T23:24:39Z	WARN	Using severities from other vendors for some vulnerabilities. Read https://aquasecurity.github.io/trivy/v0.57/docs/scanner/vulnerability#severity-selection for details.
+2026-12-01T23:24:39Z	INFO	Some vulnerabilities have been ignored/suppressed. Use the "--show-suppressed" flag to display them.
+
+devops-tero-2026-carts (debian 13.7)
+====================================
+Total: 0 (HIGH: 0, CRITICAL: 0)
+

@@ -1,0 +1,14 @@
+# Gitleaks
+# Fecha: 2026-12-01 20:23:43
+# Commit: 2af653a
+# Comando: docker run --rm -v /home/briccardi/Documents/DevOps/Obligatorio/DevOps-Tero-2026/.evidencia-repo-limpio:/repo zricethezav/gitleaks:v8.21.2 dir /repo -v --redact --config /repo/.gitleaks.toml
+
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+11:23PM INF scan completed in 261ms
+11:23PM INF no leaks found

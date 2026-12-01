@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Tero - pruebas de integración" tests="6" time="0.399">
+  <testsuite name="1. Catálogo - listar productos" id="5e7374dc-77df-4d07-a9f1-2256ae8d99cb" timestamp="2026-12-01T23:24:55.891Z" tests="3" failures="0" errors="0" time="0.114">
+    <testcase name="Responde 200" time="0.114" classname="TeroPruebasDeIntegracion"/>
+    <testcase name="Devuelve una lista con al menos un producto" time="0.114" classname="TeroPruebasDeIntegracion"/>
+    <testcase name="Cada producto tiene id, nombre y precio" time="0.114" classname="TeroPruebasDeIntegracion"/>
+  </testsuite>
+  <testsuite name="2. Carrito - agregar producto" id="f9a8f1a6-5bee-418e-a758-b9b5e8ce4cdb" timestamp="2026-12-01T23:24:55.891Z" tests="2" failures="0" errors="0" time="0.039">
+    <testcase name="Responde 201 (creado)" time="0.039" classname="TeroPruebasDeIntegracion"/>
+    <testcase name="Devuelve el producto agregado" time="0.039" classname="TeroPruebasDeIntegracion"/>
+  </testsuite>
+  <testsuite name="3. Carrito - ver carrito" id="7eec14ad-93c8-4a1c-b79a-b55c9f6d605f" timestamp="2026-12-01T23:24:55.891Z" tests="2" failures="0" errors="0" time="0.022">
+    <testcase name="Responde 200" time="0.022" classname="TeroPruebasDeIntegracion"/>
+    <testcase name="El carrito tiene el producto guardado" time="0.022" classname="TeroPruebasDeIntegracion"/>
+  </testsuite>
+  <testsuite name="4. Checkout - preparar compra" id="dd18e215-ba52-4031-954d-165525a9b08a" timestamp="2026-12-01T23:24:55.891Z" tests="2" failures="0" errors="0" time="0.099">
+    <testcase name="Responde 201" time="0.099" classname="TeroPruebasDeIntegracion"/>
+    <testcase name="Calcula el subtotal = precio x cantidad" time="0.099" classname="TeroPruebasDeIntegracion"/>
+  </testsuite>
+  <testsuite name="5. Checkout - confirmar compra" id="f1e96fe3-496b-4c85-893d-f59c68a4d8c1" timestamp="2026-12-01T23:24:55.891Z" tests="2" failures="0" errors="0" time="0.104">
+    <testcase name="Responde 201" time="0.104" classname="TeroPruebasDeIntegracion"/>
+    <testcase name="Devuelve el id de la orden creada" time="0.104" classname="TeroPruebasDeIntegracion"/>
+  </testsuite>
+  <testsuite name="6. Órdenes - la orden quedó registrada" id="b15fec73-48c8-4f5b-96c1-7f9a82ace92f" timestamp="2026-12-01T23:24:55.891Z" tests="2" failures="0" errors="0" time="0.021">
+    <testcase name="Responde 200" time="0.021" classname="TeroPruebasDeIntegracion"/>
+    <testcase name="La orden creada aparece en el listado con el producto comprado" time="0.021" classname="TeroPruebasDeIntegracion"/>
+  </testsuite>
+</testsuites>
