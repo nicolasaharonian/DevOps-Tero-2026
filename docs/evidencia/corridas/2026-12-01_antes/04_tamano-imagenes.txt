@@ -1,0 +1,9 @@
+# Tamaño de las imágenes - 2026-12-01 20:17:25
+
+IMAGEN                                        TAMAÑO
+devops-tero-2026-catalog                      59.7 MB
+devops-tero-2026-orders                       50.1 MB
+devops-tero-2026-ui                           222.3 MB
+devops-tero-2026-admin                        219.4 MB
+devops-tero-2026-carts                        264.6 MB
+devops-tero-2026-checkout                     303.1 MB

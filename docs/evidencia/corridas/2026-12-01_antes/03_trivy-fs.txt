@@ -1,0 +1,9 @@
+# Trivy dependencias
+# Fecha: 2026-12-01 20:17:24
+# Commit: cde385f
+# Comando: docker run --rm -v /home/briccardi/Documents/DevOps/Obligatorio/DevOps-Tero-2026/.evidencia-repo-limpio:/src -v trivy-cache:/root/.cache/ aquasec/trivy:0.57.0 fs --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 /src
+
+2026-12-01T23:17:25Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-01T23:17:25Z	INFO	[npm] To collect the license information of packages, "npm install" needs to be performed beforehand	dir="src/admin/node_modules"
+2026-12-01T23:17:25Z	INFO	[npm] To collect the license information of packages, "npm install" needs to be performed beforehand	dir="src/ui/node_modules"
+2026-12-01T23:17:25Z	WARN	[pip] Unable to find python `site-packages` directory. License detection is skipped.	err="unable to find path to Python executable"

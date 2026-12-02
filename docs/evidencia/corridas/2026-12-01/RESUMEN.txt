@@ -1,0 +1,13 @@
+Corrida del 2026-12-01 20:24:56 - commit 2af653a
+
+OK     Gitleaks
+OK     Semgrep
+OK     Trivy dependencias
+OK     Build de imágenes
+OK     Trivy imagen admin
+OK     Trivy imagen ui
+OK     Trivy imagen orders
+OK     Trivy imagen carts
+OK     Trivy imagen checkout
+OK     Trivy imagen catalog
+OK     Newman

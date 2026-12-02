@@ -1,0 +1,413 @@
+# Build de imágenes
+# Fecha: 2026-12-01 20:24:01
+# Commit: 2af653a
+# Comando: docker compose build
+
+ Image devops-tero-2026-carts Building 
+ Image devops-tero-2026-checkout Building 
+ Image devops-tero-2026-admin Building 
+ Image devops-tero-2026-orders Building 
+ Image devops-tero-2026-catalog Building 
+ Image devops-tero-2026-ui Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 3.23kB done
+#1 DONE 0.0s
+
+#2 [checkout internal] load build definition from Dockerfile
+#2 transferring dockerfile: 877B done
+#2 DONE 0.1s
+
+#3 [carts internal] load build definition from Dockerfile
+#3 transferring dockerfile: 939B done
+#3 DONE 0.1s
+
+#4 [orders internal] load build definition from Dockerfile
+#4 transferring dockerfile: 438B done
+#4 DONE 0.1s
+
+#5 [catalog internal] load build definition from Dockerfile
+#5 transferring dockerfile: 442B done
+#5 DONE 0.1s
+
+#6 [admin internal] load build definition from Dockerfile
+#6 transferring dockerfile: 746B done
+#6 DONE 0.1s
+
+#7 [catalog internal] load metadata for docker.io/library/golang:1.27-alpine
+#7 ...
+
+#8 [ui internal] load build definition from Dockerfile
+#8 transferring dockerfile: 746B done
+#8 DONE 0.1s
+
+#9 [admin internal] load metadata for docker.io/library/node:22-bookworm-slim
+#9 DONE 0.1s
+
+#10 [checkout internal] load metadata for gcr.io/distroless/nodejs22-debian13:nonroot
+#10 DONE 0.2s
+
+#11 [checkout internal] load .dockerignore
+#11 transferring context: 133B done
+#11 DONE 0.0s
+
+#12 [admin internal] load .dockerignore
+#12 transferring context: 113B done
+#12 DONE 0.0s
+
+#13 [ui internal] load .dockerignore
+#13 transferring context: 113B done
+#13 DONE 0.1s
+
+#14 [checkout internal] load build context
+#14 DONE 0.0s
+
+#15 [admin internal] load build context
+#15 transferring context: 222B done
+#15 DONE 0.1s
+
+#16 [ui internal] load build context
+#16 transferring context: 222B done
+#16 DONE 0.1s
+
+#17 [checkout stage-1 1/5] FROM gcr.io/distroless/nodejs22-debian13:nonroot@sha256:8ad9cc935b7843c4024b7e1487b5ef472c354ea847b97c667023e2618552607e
+#17 resolve gcr.io/distroless/nodejs22-debian13:nonroot@sha256:8ad9cc935b7843c4024b7e1487b5ef472c354ea847b97c667023e2618552607e 0.1s done
+#17 DONE 0.1s
+
+#18 [checkout build 1/8] FROM docker.io/library/node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb
+#18 resolve docker.io/library/node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb 0.1s done
+#18 DONE 0.1s
+
+#14 [checkout internal] load build context
+#14 transferring context: 143.82kB 0.0s done
+#14 DONE 0.0s
+
+#19 [catalog internal] load metadata for gcr.io/distroless/static-debian12:nonroot
+#19 ...
+
+#20 [carts internal] load metadata for docker.io/library/python:3.12-slim
+#20 DONE 0.4s
+
+#7 [orders internal] load metadata for docker.io/library/golang:1.27-alpine
+#7 DONE 0.4s
+
+#21 [admin stage-1 3/5] COPY --from=build --chown=nonroot:nonroot /app/node_modules ./node_modules
+#21 CACHED
+
+#22 [admin build 7/7] RUN npm run build  && npm prune --omit=dev
+#22 CACHED
+
+#23 [admin build 5/7] COPY tsconfig.json ./
+#23 CACHED
+
+#24 [admin stage-1 4/5] COPY --from=build --chown=nonroot:nonroot /app/dist ./dist
+#24 CACHED
+
+#25 [admin build 3/7] COPY package.json package-lock.json ./
+#25 CACHED
+
+#26 [admin build 6/7] COPY src ./src
+#26 CACHED
+
+#27 [admin build 4/7] RUN npm ci --no-audit --no-fund
+#27 CACHED
+
+#28 [ui build 5/7] COPY tsconfig.json ./
+#28 CACHED
+
+#29 [ui stage-1 4/5] COPY --from=build --chown=nonroot:nonroot /app/dist ./dist
+#29 CACHED
+
+#30 [ui build 3/7] COPY package.json package-lock.json ./
+#30 CACHED
+
+#31 [ui stage-1 2/5] WORKDIR /app
+#31 CACHED
+
+#32 [ui stage-1 3/5] COPY --from=build --chown=nonroot:nonroot /app/node_modules ./node_modules
+#32 CACHED
+
+#33 [ui build 7/7] RUN npm run build  && npm prune --omit=dev
+#33 CACHED
+
+#34 [ui build 4/7] RUN npm ci --no-audit --no-fund
+#34 CACHED
+
+#35 [ui build 6/7] COPY src ./src
+#35 CACHED
+
+#36 [admin stage-1 5/5] COPY --chown=nonroot:nonroot public ./public
+#36 CACHED
+
+#37 [admin build 2/8] WORKDIR /app
+#37 CACHED
+
+#38 [ui stage-1 5/5] COPY --chown=nonroot:nonroot public ./public
+#38 CACHED
+
+#39 [carts internal] load .dockerignore
+#39 transferring context: 148B done
+#39 DONE 0.1s
+
+#40 [carts internal] load build context
+#40 DONE 0.0s
+
+#41 [checkout build 3/8] COPY package.json yarn.lock .yarnrc.yml ./
+#41 DONE 0.1s
+
+#42 [ui] exporting to image
+#42 exporting layers 0.0s done
+#42 exporting manifest sha256:175244412169ed34d74c6b4d7e4638f25397e5b4545c0edb835ec43e0c0bf4d1 0.0s done
+#42 exporting config sha256:813b64490d6c1fb948d8e99813de5f87a8abf51b33616f0188029fb24519274c done
+#42 exporting attestation manifest sha256:1dec1ee77bf9c5edb26a9c54d8e019d032e88dc41b2ace1c1050a9dc8fcda1d8
+#42 ...
+
+#43 [carts builder 1/5] FROM docker.io/library/python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b
+#43 resolve docker.io/library/python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b 0.1s done
+#43 DONE 0.2s
+
+#40 [carts internal] load build context
+#40 transferring context: 342B done
+#40 DONE 0.0s
+
+#42 [ui] exporting to image
+#42 exporting attestation manifest sha256:1dec1ee77bf9c5edb26a9c54d8e019d032e88dc41b2ace1c1050a9dc8fcda1d8 0.1s done
+#42 exporting manifest list sha256:91b9ffd059ff1e5e3670aab705c64ca553e0bf94083ed60e32a5e4a3c2ed4075
+#42 ...
+
+#44 [carts builder 5/5] RUN pip install --no-cache-dir -r requirements.txt
+#44 CACHED
+
+#45 [carts runtime 3/6] WORKDIR /app
+#45 CACHED
+
+#46 [carts builder 3/5] RUN python -m venv /opt/venv
+#46 CACHED
+
+#47 [carts runtime 4/6] COPY --from=builder /opt/venv /opt/venv
+#47 CACHED
+
+#48 [carts runtime 2/6] RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
+#48 CACHED
+
+#49 [carts builder 2/5] WORKDIR /app
+#49 CACHED
+
+#50 [carts builder 4/5] COPY requirements.txt .
+#50 CACHED
+
+#51 [carts runtime 5/6] COPY app/ ./app/
+#51 CACHED
+
+#52 [carts runtime 6/6] RUN groupadd --system appgroup     && useradd --system --gid appgroup --no-create-home appuser     && chown -R appuser:appgroup /app
+#52 CACHED
+
+#53 [checkout build 4/8] COPY .yarn/releases ./.yarn/releases
+#53 DONE 0.2s
+
+#42 [ui] exporting to image
+#42 exporting manifest list sha256:91b9ffd059ff1e5e3670aab705c64ca553e0bf94083ed60e32a5e4a3c2ed4075 0.1s done
+#42 naming to docker.io/library/devops-tero-2026-ui:latest done
+#42 unpacking to docker.io/library/devops-tero-2026-ui:latest
+#42 unpacking to docker.io/library/devops-tero-2026-ui:latest 0.1s done
+#42 DONE 0.5s
+
+#54 [admin] exporting to image
+#54 exporting layers 0.0s done
+#54 exporting manifest sha256:1a42a3e00e1664f82dacd8263c6c4aee27f9f52dc1dc8bfa8eaf30e1660334a0 done
+#54 exporting config sha256:a5c1a02c6c4d1e2d0fe72dacd04dc1a8dafbb8148e68f2ff31ed692d0bcb9cba done
+#54 exporting attestation manifest sha256:4d3fcf5ccb5b003c6fbd1324de88402445cd8ff9ab24ed42df7c949a3462075b 0.1s done
+#54 exporting manifest list sha256:fc4187f074d4fd723bb1e792a45295b7bdb4e51457961cb734de4eabca76cc32 0.1s done
+#54 naming to docker.io/library/devops-tero-2026-admin:latest 0.0s done
+#54 unpacking to docker.io/library/devops-tero-2026-admin:latest 0.1s done
+#54 DONE 0.5s
+
+#55 [carts] exporting to image
+#55 exporting layers done
+#55 exporting manifest sha256:50e48c6339a5cbdf0f6529e4f0c52d2f11fb20e177780b2c446478f9f9ed1326 done
+#55 exporting config sha256:230a7423b74dfa5e0d8d4a931acf290dbe6591f4b4c315347341610f20cdfe07 done
+#55 exporting attestation manifest sha256:e8fb6a4e57341c037b629a07cad2fac629082f5309736c5626b12abd0e91c04d 0.1s done
+#55 exporting manifest list sha256:d99823966aca08c3358d397bc468c595bdbff47d47f1336f404689ff57246069 0.0s done
+#55 naming to docker.io/library/devops-tero-2026-carts:latest 0.0s done
+#55 unpacking to docker.io/library/devops-tero-2026-carts:latest 0.0s done
+#55 DONE 0.3s
+
+#56 [checkout build 5/8] RUN yarn install --immutable
+#56 ...
+
+#19 [catalog internal] load metadata for gcr.io/distroless/static-debian12:nonroot
+#19 DONE 1.5s
+
+#57 [orders internal] load .dockerignore
+#57 transferring context: 86B 0.0s done
+#57 DONE 0.0s
+
+#58 [catalog internal] load .dockerignore
+#58 transferring context: 86B done
+#58 DONE 0.1s
+
+#59 [orders internal] load build context
+#59 DONE 0.0s
+
+#60 [catalog internal] load build context
+#60 DONE 0.0s
+
+#61 [catalog stage-1 1/2] FROM gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab
+#61 resolve gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab 0.1s done
+#61 DONE 0.2s
+
+#62 [catalog build 1/6] FROM docker.io/library/golang:1.27-alpine@sha256:fa3d596898d9f126af7c01d14ee7597bab3f39cccf392ef36b69fe77cd681f18
+#62 resolve docker.io/library/golang:1.27-alpine@sha256:fa3d596898d9f126af7c01d14ee7597bab3f39cccf392ef36b69fe77cd681f18 0.1s done
+#62 DONE 0.2s
+
+#63 [carts] resolving provenance for metadata file
+#63 ...
+
+#60 [catalog internal] load build context
+#60 transferring context: 700B done
+#60 DONE 0.0s
+
+#59 [orders internal] load build context
+#59 transferring context: 81B done
+#59 DONE 0.0s
+
+#63 [carts] resolving provenance for metadata file
+#63 DONE 0.1s
+
+#64 [admin] resolving provenance for metadata file
+#64 DONE 0.1s
+
+#65 [ui] resolving provenance for metadata file
+#65 DONE 0.0s
+
+#66 [orders build 3/6] COPY go.mod go.sum ./
+#66 CACHED
+
+#67 [orders build 5/6] COPY . .
+#67 CACHED
+
+#68 [orders build 6/6] RUN CGO_ENABLED=0 go build -o /out/orders .
+#68 CACHED
+
+#69 [orders build 4/6] RUN go mod download
+#69 CACHED
+
+#70 [orders stage-1 2/2] COPY --from=build /out/orders /orders
+#70 CACHED
+
+#71 [catalog build 2/6] WORKDIR /src
+#71 CACHED
+
+#72 [catalog build 4/6] RUN go mod download
+#72 CACHED
+
+#73 [catalog build 5/6] COPY . .
+#73 CACHED
+
+#74 [catalog build 6/6] RUN CGO_ENABLED=0 go build -o /out/catalog .
+#74 CACHED
+
+#75 [catalog build 3/6] COPY go.mod go.sum ./
+#75 CACHED
+
+#76 [catalog stage-1 2/2] COPY --from=build /out/catalog /catalog
+#76 CACHED
+
+#77 [catalog] exporting to image
+#77 exporting layers done
+#77 exporting manifest sha256:312bb69e543efa56d073cc1206c91e250a3e6f6811e9da69275e1e80b68b5f83 done
+#77 exporting config sha256:b0d85511013d90c11e86b57ed2d389c57b183a29a81c17fee473e184da80550c done
+#77 exporting attestation manifest sha256:30695f9f90308ab4104f38a41867b27214c2914020abe112f28e60540cb8bfd3
+#77 exporting attestation manifest sha256:30695f9f90308ab4104f38a41867b27214c2914020abe112f28e60540cb8bfd3 0.1s done
+#77 exporting manifest list sha256:3ab822da2d273b345f00fd9d54230336cd99eda4c3f12a078e20a23fbfc17881 0.0s done
+#77 naming to docker.io/library/devops-tero-2026-catalog:latest
+#77 naming to docker.io/library/devops-tero-2026-catalog:latest 0.0s done
+#77 unpacking to docker.io/library/devops-tero-2026-catalog:latest 0.0s done
+#77 DONE 0.2s
+
+#78 [orders] exporting to image
+#78 exporting layers done
+#78 exporting manifest sha256:569d2779fb0ea8455fcbfc8cf5ef6f0a586846c6f8f0211fc7bbe6e78ec19513 done
+#78 exporting config sha256:ce17e9d24528b0b108524d01e1db81d0a8deb0252a772743c943615a338d339e done
+#78 exporting attestation manifest sha256:23329c590191b7d390a6927a8b8192f5ab7f70cc2ad1b01de150f5c7077f987e 0.1s done
+#78 exporting manifest list sha256:7d51ce914b30dcd187bf1df7033262dcf3348add1750ad3088f53441aa474d1f 0.0s done
+#78 naming to docker.io/library/devops-tero-2026-orders:latest done
+#78 unpacking to docker.io/library/devops-tero-2026-orders:latest 0.0s done
+#78 DONE 0.2s
+
+#56 [checkout build 5/8] RUN yarn install --immutable
+#56 1.430 ➤ YN0000: · Yarn 4.11.0
+#56 1.459 ➤ YN0000: ┌ Resolution step
+#56 ...
+
+#79 [catalog] resolving provenance for metadata file
+#79 DONE 0.1s
+
+#80 [orders] resolving provenance for metadata file
+#80 DONE 0.0s
+
+#56 [checkout build 5/8] RUN yarn install --immutable
+#56 1.834 ➤ YN0000: └ Completed in 0s 375ms
+#56 1.836 ➤ YN0000: ┌ Post-resolution validation
+#56 1.837 ➤ YN0002: │ checkout-nest@workspace:. doesn't provide webpack (p671723), requested by ts-loader.
+#56 1.837 ➤ YN0086: │ Some peer dependencies are incorrectly met by your project; run yarn explain peer-requirements <hash> for details, where <hash> is the six-letter p-prefixed code.
+#56 1.884 ➤ YN0000: └ Completed
+#56 1.885 ➤ YN0000: ┌ Fetch step
+#56 7.772 ➤ YN0013: │ 400 packages were added to the project (+ 130.01 MiB).
+#56 7.773 ➤ YN0000: └ Completed in 5s 888ms
+#56 7.799 ➤ YN0000: ┌ Link step
+#56 11.76 ➤ YN0007: │ @scarf/scarf@npm:1.4.0 must be built because it never has been before or the last one failed
+#56 12.97 ➤ YN0000: └ Completed in 5s 166ms
+#56 13.03 ➤ YN0000: · Done with warnings in 11s 605ms
+#56 DONE 13.6s
+
+#81 [checkout build 6/8] COPY nest-cli.json tsconfig.json tsconfig.build.json ./
+#81 DONE 0.3s
+
+#82 [checkout build 7/8] COPY src ./src
+#82 DONE 0.1s
+
+#83 [checkout build 8/8] RUN yarn build  && yarn workspaces focus --production  && yarn cache clean --all
+#83 5.644 ➤ YN0000: · Yarn 4.11.0
+#83 5.665 ➤ YN0000: ┌ Resolution step
+#83 5.714 ➤ YN0085: │ - @angular-devkit/core@npm:19.2.6, @angular-devkit/core@npm:19.2.8, @angular-devkit/schematics-cli@npm:19.2.8, @angular-devkit/schematics@npm:19.2.6, and 245 more.
+#83 5.728 ➤ YN0000: └ Completed
+#83 5.730 ➤ YN0000: ┌ Fetch step
+#83 5.872 ➤ YN0000: └ Completed
+#83 5.872 ➤ YN0000: ┌ Link step
+#83 8.353 ➤ YN0000: └ Completed in 2s 481ms
+#83 8.374 ➤ YN0000: · Done in 2s 730ms
+#83 8.948 ➤ YN0000: Done in 0s 32ms
+#83 DONE 9.0s
+
+#31 [checkout stage-1 2/5] WORKDIR /app
+#31 CACHED
+
+#84 [checkout stage-1 3/5] COPY --from=build --chown=nonroot:nonroot /app/node_modules ./node_modules
+#84 DONE 1.0s
+
+#85 [checkout stage-1 4/5] COPY --from=build --chown=nonroot:nonroot /app/dist ./dist
+#85 DONE 0.2s
+
+#86 [checkout stage-1 5/5] COPY --from=build --chown=nonroot:nonroot /app/package.json ./
+#86 DONE 0.1s
+
+#87 [checkout] exporting to image
+#87 exporting layers
+#87 exporting layers 3.6s done
+#87 exporting manifest sha256:b1ce2f63588b805cbab09e9b47aafce74276c0836aef2cf523b54342a40aa573 0.0s done
+#87 exporting config sha256:07d91c397913dfa7b56405a4fe048aa19ed9df444c87473de168746031f82289 0.0s done
+#87 exporting attestation manifest sha256:ad923859a4324c953603e8442fe23f9c7fc3ac2f8d048a78c69ccad9f6807a60 0.0s done
+#87 exporting manifest list sha256:64a7ab14e338b3fbd9a1d7633054618bd0abc9a2a396eea25c945853cbe8e72c 0.0s done
+#87 naming to docker.io/library/devops-tero-2026-checkout:latest done
+#87 unpacking to docker.io/library/devops-tero-2026-checkout:latest
+#87 unpacking to docker.io/library/devops-tero-2026-checkout:latest 2.0s done
+#87 DONE 5.9s
+
+#88 [checkout] resolving provenance for metadata file
+#88 DONE 0.0s
+ Image devops-tero-2026-catalog Built 
+ Image devops-tero-2026-checkout Built 
+ Image devops-tero-2026-orders Built 
+ Image devops-tero-2026-ui Built 
+ Image devops-tero-2026-admin Built 
+ Image devops-tero-2026-carts Built 
