@@ -64,37 +64,44 @@ Se usa el quality gate **Sonar way**, aplicado sobre el **código nuevo** de cad
 
 ### Resultados
 
-Pestaña *Overall Code* de SonarCloud al <!-- COMPLETAR: fecha -->:
+Página *Summary* de SonarCloud, pestaña *Overall Code*, rama `main`, commit `cde385f` (01/12/2026):
+
+| Calidad | Issues abiertos | Rating |
+|---|---|---|
+| Security (vulnerabilidades) | 11 (5 Medium, 6 Low aprox.) | C |
+| Reliability (bugs) | 6 | C |
+| Maintainability (code smells) | 24 | A |
 
 | Métrica | Valor |
 |---|---|
-| Quality gate | <!-- COMPLETAR: Passed --> |
-| Líneas de código | <!-- COMPLETAR --> |
-| Bugs | <!-- COMPLETAR --> |
-| Vulnerabilidades | <!-- COMPLETAR --> |
-| Security hotspots | <!-- COMPLETAR --> |
-| Code smells | <!-- COMPLETAR --> |
-| Deuda técnica estimada | <!-- COMPLETAR --> |
-| Duplicación | <!-- COMPLETAR --> |
+| Quality gate | **Passed** (todas las condiciones) |
+| Líneas de código | 2.200 |
+| Duplicación | 0,0 % (sobre 2.800 líneas) |
+| Security hotspots | 0 |
+| Issues aceptados sin corregir | 0 |
+| Coverage | Sin datos (excluido a propósito, ver arriba) |
 
-Hallazgos más repetidos: <!-- COMPLETAR: 2 o 3 tipos de code smell que más aparecen (por ejemplo, funciones muy largas, complejidad cognitiva, código comentado) y en qué servicio -->
+Captura: [`2026-12-01_sonarcloud_panel.png`](../evidencia/calidad/2026-12-01_sonarcloud_panel.png).
+
+Un mismo issue puede afectar más de una calidad (por ejemplo, seguridad y confiabilidad), por eso el total de la vista general (36) es menor que la suma de las tres categorías (41).
+
+**Hallazgos de seguridad y confiabilidad:** <!-- COMPLETAR: con la lista de Analysis → Issues filtrada por Security y por Reliability: qué regla es cada uno, en qué servicio, y si se corrige, es falso positivo o queda como deuda -->
 
 ## 4. Interpretación de los resultados
 
-<!-- COMPLETAR: ajustar con los números de SonarCloud -->
-
 Las pruebas de integración pasan en todas las corridas: el flujo de compra funciona de punta a punta, y cualquier cambio que lo rompa queda frenado antes de llegar a `main`. Es la garantía más importante para Tero, porque cubre la interacción entre servicios, que es donde se concentraron los problemas al llevar la app a AWS (rutas del ALB interno, contraseñas con caracteres especiales).
 
-SonarCloud muestra un código heredado con deuda de mantenibilidad pero <!-- COMPLETAR: sin bugs ni vulnerabilidades graves / con N bugs -->. Al aplicar el gate solo sobre código nuevo, esa deuda no bloquea el trabajo, pero tampoco puede crecer.
+SonarCloud muestra un código heredado con buena mantenibilidad (rating A, sin duplicación) pero con deuda en seguridad y confiabilidad: 11 issues de seguridad y 6 de confiabilidad, ambos con rating C, todos de severidad media o baja. Ninguno lo introdujo el equipo durante la consultoría: estaban en el código original, y el gate, que se aplica al código nuevo, impide que se sumen otros. Que no haya issues "aceptados" significa que ninguno se marcó como falso positivo para esconderlo: quedan visibles para corregirlos.
 
 La principal limitación es la falta de tests unitarios: hoy no se puede medir coverage, y un error dentro de la lógica de un servicio que no afecte el flujo de compra (por ejemplo, el cálculo de un descuento) no lo detecta nadie.
 
 ## 5. Recomendaciones
 
-1. **Tests unitarios** en checkout y orders, los servicios del flujo de compra, para poder activar la condición de coverage (por ejemplo, ≥ 60% en código nuevo).
-2. **Más casos en Newman:** errores esperados (producto inexistente, carrito vacío) y el panel de admin, no solo el camino feliz.
-3. **Pruebas de carga** con k6 sobre el catálogo y el checkout, para conocer cuántos pedidos por segundo aguanta la configuración mínima de Fargate.
-4. **Bajar la deuda de a poco:** cada PR que toque un archivo arregla los code smells de ese archivo.
+1. **Corregir los 11 issues de seguridad y los 6 de confiabilidad** del código heredado, para llevar ambos ratings de C a A. Son de severidad media o baja y están identificados en SonarCloud.
+2. **Tests unitarios** en checkout y orders, los servicios del flujo de compra, para poder activar la condición de coverage (por ejemplo, ≥ 60% en código nuevo).
+3. **Más casos en Newman:** errores esperados (producto inexistente, carrito vacío) y el panel de admin, no solo el camino feliz.
+4. **Pruebas de carga** con k6 sobre el catálogo y el checkout, para conocer cuántos pedidos por segundo aguanta la configuración mínima de Fargate.
+5. **Bajar la deuda de a poco:** cada PR que toque un archivo arregla los code smells de ese archivo.
 
 ## 6. Evidencia
 
@@ -105,7 +112,7 @@ La principal limitación es la falta de tests unitarios: hoy no se puede medir c
 | Newman en el CD contra dev y test | <!-- COMPLETAR: captura de la corrida del CD (pasos "Pruebas de integración (Newman)") --> |
 | Newman en local | [`corridas/2026-12-01/06_newman.txt`](../evidencia/corridas/2026-12-01/06_newman.txt) |
 | PR bloqueado por Newman (#69) | [`2026-12-01_github_pr-bloqueado-newman.png`](../evidencia/testing/2026-12-01_github_pr-bloqueado-newman.png) y [`2026-12-01_newman_gate-falla.png`](../evidencia/testing/2026-12-01_newman_gate-falla.png) |
-| Panel de SonarCloud | <!-- COMPLETAR --> |
-| Quality gate de SonarCloud | <!-- COMPLETAR --> |
+| Panel de SonarCloud (Summary, Overall Code) | [`2026-12-01_sonarcloud_panel.png`](../evidencia/calidad/2026-12-01_sonarcloud_panel.png) |
+| Condiciones del quality gate | <!-- COMPLETAR: docs/evidencia/calidad/2026-12-01_sonarcloud_quality-gate.png --> |
 
 ![Newman pasando en el CI](../evidencia/testing/2026-11-15_newman_ci-verde.png)
