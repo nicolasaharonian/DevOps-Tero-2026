@@ -49,7 +49,6 @@ docker compose run --rm --entrypoint whoami catalog
 | catalog | 2,26 GB | 570 MB | root |
 | orders | 2,03 GB | 499 MB | root |
 
-Captura: `docs/evidencia/docker-go-antes.png` <!-- COMPLETAR: subir la captura al repo -->
 
 ## 3. Solución aplicada
 
@@ -156,7 +155,6 @@ nonroot:nonroot
 
 Las imágenes finales son unas 30 veces más chicas: pasan de cientos de MB a menos de 20 MB, porque solo contienen el binario compilado sobre una base distroless. Además de ocupar menos, se descargan más rápido en cada despliegue en ECS y tienen muchos menos paquetes que puedan tener vulnerabilidades.
 
-Captura: `docs/evidencia/docker-go-despues.png` <!-- COMPLETAR: subir la captura al repo -->
 
 ## 5. Consideraciones y limitaciones
 
