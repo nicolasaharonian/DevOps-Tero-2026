@@ -3,3 +3,4 @@ uvicorn[standard]==0.30.6
 pydantic==2.14.3
 psycopg2-binary==2.9.9
 prometheus-fastapi-instrumentator==8.1.0
+urllib3==1.26.4
