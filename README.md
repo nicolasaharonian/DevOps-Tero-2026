@@ -538,6 +538,7 @@ Hallazgos, remediaciones y excepciones vigentes: [informe-seguridad.md](docs/seg
 
 | Documento | Contenido |
 | --------- | --------- |
+| [planificacion-cicd-contenedores.md](docs/planificacion-cicd-contenedores.md) | Secciones 1 a 3 de la letra: tablero Kanban y su evolución, pipelines y quality gates, contenedores, con la evidencia de cada requisito |
 | [CONTRIBUTING.md](docs/CONTRIBUTING.md) | Ramas, commits, flujo de PR y reglas de revisión |
 | [docs/infra/red.md](docs/infra/red.md) | VPC, subredes y security groups |
 | [docs/infra/backend.md](docs/infra/backend.md) | Backend S3 y workspaces |
