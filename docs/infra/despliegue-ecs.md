@@ -395,12 +395,30 @@ No se borran ECR (`infra/shared`) ni el bucket del state.
 
 ## Evidencia
 
-![Los 6 servicios corriendo en ECS](../evidencia/infra/2026-11-23_ecs_6-servicios.png)
+Los tres clusters, uno por ambiente, con Container Insights:
 
-![Tienda con productos](../evidencia/infra/2026-11-23_navegador_tienda-con-productos.png)
+![Clusters de ECS](../evidencia/infra/terraform/2026125-clusters.png)
 
-![Orden creada](../evidencia/infra/2026-11-23_navegador_orden-creada.png)
+Los 6 servicios corriendo en prod, cada uno con su tarea en ejecución y el último despliegue completado:
 
-![Panel de admin](../evidencia/infra/2026-11-23_navegador_panel-admin.png)
+![Los 6 servicios corriendo en ECS (prod)](../evidencia/infra/terraform/2026125-cluster-servicios-ecs-prod.png)
 
-![Logs centralizados en CloudWatch](../evidencia/infra/2026-11-23_cloudwatch_log-groups.png)
+La misma versión (tag SHA) desplegada en los tres ambientes:
+
+![Misma versión en dev, test y prod](../evidencia/infra/terraform/20261130_misms-SHA.png)
+
+Tienda con productos:
+
+![Tienda con productos](../evidencia/testing/funcional/2026124_testing-version-uno-web.png)
+
+Compra realizada (orden creada):
+
+![Orden creada](../evidencia/testing/funcional/2026124_testing-compra-realizada.png)
+
+Panel de admin:
+
+![Panel de admin](../evidencia/testing/funcional/2026124_testing-panel-admin.png)
+
+Logs centralizados en CloudWatch, un grupo por servicio:
+
+![Grupos de logs en CloudWatch](../evidencia/infra/monitoreo/2026125-cloudwatch-log-groups.png)

@@ -215,3 +215,27 @@ En una cuenta normal: los 3 primeros dashboards son gratis, cada alarma cuesta U
 por métrica (las de metric math usan varias) y las consultas de Logs Insights se cobran por GB
 leído. Como los ambientes del Learner Lab se levantan solo para probar y después se destruyen,
 el costo es de centavos. El `terraform destroy` del ambiente borra también el dashboard y las alarmas.
+
+## Evidencia
+
+Dashboard de CloudWatch con tráfico de prueba:
+
+![Dashboard (1)](../evidencia/infra/monitoreo/2026124_dashboard.png)
+
+![Dashboard (2)](../evidencia/infra/monitoreo/2026124_dashboard-dos.png)
+
+![Dashboard (3)](../evidencia/infra/monitoreo/2026124_dashboard-tres.png)
+
+Una alarma disparada y su aviso por SNS:
+
+![Notificación de alarma por SNS](../evidencia/infra/monitoreo/2026124_infra-cloudwatch-notificacion-sns-alarm.webp.png)
+
+Logs centralizados: un grupo por servicio, y los eventos de uno de ellos (catalog):
+
+![Grupos de logs](../evidencia/infra/monitoreo/2026125-cloudwatch-log-groups.png)
+
+![Eventos de log de catalog](../evidencia/infra/monitoreo/2026125-cloudwatch-log-groups-catalogo.png)
+
+Consulta guardada de Logs Insights (`actividad-por-servicio`) sobre los 6 servicios:
+
+![Logs Insights: actividad por servicio](../evidencia/infra/monitoreo/2026125-actividad-por-servicio.png)

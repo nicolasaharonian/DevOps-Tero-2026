@@ -54,3 +54,17 @@ terraform plan
 terraform apply
 terraform output     # direcciones de los repositorios
 ```
+
+## Evidencia
+
+Los 6 repositorios, con tags inmutables y cifrado AES-256:
+
+![Repositorios de ECR](../evidencia/infra/terraform/2026125-repositorios-ecr.png)
+
+Imágenes etiquetadas con el SHA del commit:
+
+![Imágenes con tag por SHA](../evidencia/infra/terraform/2026124_mismos-sha-entornos.png)
+
+Aviso por mail de un hallazgo del escaneo de ECR:
+
+![Mail del escaneo de ECR](../evidencia/infra/monitoreo/2026-11-27_lambda_mail-ecr.png)
