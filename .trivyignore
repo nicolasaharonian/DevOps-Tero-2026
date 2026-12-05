@@ -2,7 +2,7 @@
 # Cada excepción tiene un motivo y una fecha de vencimiento (exp:).
 # Pasada esa fecha, Trivy vuelve a reportar la vulnerabilidad y el pipeline
 # se bloquea, lo que obliga a revisarla.
-
+ 
 # zlib1g y libzstd1 en gcr.io/distroless/nodejs22-debian13 (ui, admin, checkout)
 # Motivo: Debian ya publicó las versiones corregidas (deb13u1), pero Google
 # todavía no reconstruyó la imagen distroless. Distroless no tiene gestor de
@@ -14,3 +14,12 @@
 # Acción: revisar al vencer si distroless publicó la imagen corregida.
 CVE-2026-85091 exp:2026-12-15
 CVE-2026-124851 exp:2026-12-15
+ 
+# libssl3t64 (OpenSSL) en gcr.io/distroless/nodejs22-debian13 (ui, admin, checkout)
+# Motivo: Debian ya publicó la versión corregida (3.5.10-1~deb13u1), pero Google
+# todavía no reconstruyó la imagen distroless, que trae 3.5.9-1~deb13u1.
+# Distroless no tiene gestor de paquetes: no se puede parchear dentro de la imagen.
+# Detectado el 05/12/2026 en el CI del PR #73.
+# Acción: revisar al vencer si distroless publicó la imagen corregida.
+CVE-2026-107494 exp:2026-12-19
+CVE-2026-124709 exp:2026-12-19
