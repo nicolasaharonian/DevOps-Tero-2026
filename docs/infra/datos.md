@@ -199,6 +199,12 @@ pasan y 9 fallan. Los que fallan son decisiones tomadas:
 
 ## Evidencia
 
-![Logs de init-db en CloudWatch](../evidencia/infra/2026-11-23_cloudwatch_init-db-ok.png)
+Bases RDS de los tres ambientes:
+
+![Bases de datos RDS de dev, test y prod](../evidencia/infra/arquitectura/2026125-bases-datos.png)
+
+Logs de la tarea init-db: `CREATE DATABASE`, los `GRANT` y `CREATE TABLE`:
+
+![Logs de init-db](../evidencia/infra/2026124_init-base-datos.png)
 
 ![Verificación de la base PostgreSQL](../evidencia/infra/verificaciondebasedatospogres.png)

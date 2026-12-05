@@ -159,3 +159,13 @@ aceptaron a propósito:
 
 Es prácticamente cero: Lambda, SNS (incluidos los mails) y EventBridge tienen una capa
 gratuita mucho mayor que lo que usa el proyecto. Se puede dejar levantado.
+
+## Evidencia
+
+Mail de una alarma de CloudWatch:
+
+![Mail de alarma](../evidencia/infra/monitoreo/2026-11-27_lambda_mail-alarma.png)
+
+Mail de un hallazgo del escaneo de ECR:
+
+![Mail del escaneo de ECR](../evidencia/infra/monitoreo/2026-11-27_lambda_mail-ecr.png)

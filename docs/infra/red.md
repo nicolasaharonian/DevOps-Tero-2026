@@ -116,4 +116,22 @@ flowchart LR
 
 ## Evidencia
 
-![Inbound rules de db-sg: solo desde ecs-sg](../evidencia/infra/2026-11-20_aws-console_db-sg-solo-desde-ecs.png)
+Reglas de entrada de `tero-dev-db-sg`: una sola regla, PostgreSQL (5432) con origen `tero-dev-ecs-sg`.
+
+![Reglas de entrada de db-sg: solo desde ecs-sg](../evidencia/infra/arquitectura/2026125-db-sg-solo-desde-ecs.png)
+
+Las tres VPC, una por ambiente, con su CIDR (10.10, 10.20 y 10.30):
+
+![VPC de dev, test y prod](../evidencia/infra/arquitectura/2026125-vpcs.png)
+
+Mapa de recursos de la VPC de dev: subredes públicas y privadas en dos zonas, y sus tablas de rutas:
+
+![Mapa de recursos de la VPC](../evidencia/infra/arquitectura/2026124_infra-arquitectura-red-vpc-subnets.webp.png)
+
+Tablas de rutas: las públicas salen por el Internet Gateway; las privadas no tienen salida a internet:
+
+![Tablas de enrutamiento](../evidencia/infra/arquitectura/2026125-tablas-enrutamiento.png)
+
+Security groups de los tres ambientes, cada uno con su descripción:
+
+![Security groups](../evidencia/infra/arquitectura/2026125-security-groups.png)

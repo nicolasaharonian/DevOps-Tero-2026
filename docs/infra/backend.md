@@ -26,7 +26,7 @@ a mano, porque Terraform necesita que exista antes de poder guardar su estado.
 
 | Clave de bucket | Habilitada | Optimización del cifrado recomendada por AWS |
 
-Evidencia: `docs/evidencia/infra/`.
+Evidencia: ver la sección [Evidencia](#evidencia) al final.
 
 ## Configuración en Terraform
 
@@ -66,3 +66,23 @@ Cada ambiente es un workspace de Terraform con su propio state dentro del bucket
 
 > **Learner Lab:** las credenciales de AWS vencen al terminar la sesión del lab.
 > Antes de usar Terraform, copiar las credenciales actualizadas en `~/.aws/credentials`.
+
+## Evidencia
+
+El bucket del state:
+
+![Bucket del state en S3](../evidencia/infra/arquitectura/2026125-bucket-s3.png)
+
+Un archivo de state por ambiente (`env:/dev`, `env:/test`, `env:/prod`):
+
+![State por ambiente en S3](../evidencia/infra/terraform/2026124_infra-terraform-remote-state-s3-entornos.webp.png)
+
+![Workspaces y archivos de state](../evidencia/infra/terraform/2026124_terraform-workspaces-almacenamiento%20remoto-S3.png)
+
+Cifrado del bucket:
+
+![Cifrado del bucket](../evidencia/infra/terraform/2026124-bucket-S3-config.png)
+
+Acceso público bloqueado:
+
+![Acceso público bloqueado](../evidencia/infra/terraform/2026124_infra-terraform-webp.png)

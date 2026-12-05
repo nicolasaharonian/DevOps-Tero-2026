@@ -23,7 +23,7 @@ Para cada requisito dice **cómo lo resolvimos**, **dónde está implementado** 
 | 2.4 | Pipeline reproducible y como código | YAML versionado, acciones fijadas por SHA, herramientas con versión fija | Los tres workflows en `.github/workflows/` | ✅ |
 | 3.1 | Imágenes optimizadas (mínimas, multi-stage, no-root, `.dockerignore`) | `src/<servicio>/Dockerfile` y `.dockerignore` | Mediciones antes/después | ✅ |
 | 3.2 | Container registry | ECR, `infra/modules/ecr`, `infra/shared` | `docs/infra/ecr.md`, mail del escaneo de ECR | ✅ |
-| 3.3 | Orquestación en la nube | ECS Fargate, `infra/ecs.tf`, `infra/services.tf`, `infra/modules/ecs-service` | URLs de los 3 ambientes | ⚠️ Faltan capturas de ECS |
+| 3.3 | Orquestación en la nube | ECS Fargate, `infra/ecs.tf`, `infra/services.tf`, `infra/modules/ecs-service` | Capturas de ECS, URLs de los 3 ambientes | ✅ |
 
 Lo que falta está juntado al final, en [Pendientes](#pendientes).
 
@@ -71,11 +71,6 @@ La letra pide capturas del tablero en al menos tres momentos: inicio, mitad y ci
 
 **4. Cierre:** ⚠️ **PENDIENTE** `docs/tablero/04_tablero_cierre.png`, cuando no queden tareas abiertas.
 
-<!-- Cuando esté la captura, reemplazar la línea de arriba por:
-**4. Cierre (<fecha>):** todas las tareas en Done.
-
-![Tablero al cierre del proyecto](tablero/04_tablero_cierre.png)
--->
 
 **Línea de tiempo del trabajo (según los merges a `main`):**
 
@@ -164,7 +159,13 @@ El CD llama **tres veces** al mismo workflow reutilizable `deploy.yml`, una por 
 
 ![URLs de los tres ambientes (salida de terraform output)](evidencia/cd/20261130_3_ambientes_antes.png)
 
-⚠️ **PENDIENTE:** captura de la corrida #13 del CD en GitHub Actions (Dev → Test → Prod en verde). No necesita AWS, solo abrir la corrida. Nombre sugerido: `docs/evidencia/cd/2026-11-30_actions_cd-3-ambientes-verde.png`.
+Una corrida del CD con los tres ambientes en verde (Dev → Test → Prod, después de la aprobación):
+
+![CD completo: Dev → Test → Prod en verde](evidencia/cd/2026125_cd-workflow-despliegue-despues-aprobacion-produccion.png)
+
+Los 6 servicios corren la misma versión (tag SHA) en los tres ambientes:
+
+![Misma versión en dev, test y prod](evidencia/infra/terraform/20261130_misms-SHA.png)
 
 ### 2.2 Etapas de cada pipeline
 
@@ -219,7 +220,11 @@ Dos detalles importantes:
 
 ![PR bloqueado por Newman](evidencia/testing/2026-12-01_github_pr-bloqueado-newman.png)
 
-⚠️ **PENDIENTE (recomendado):** captura de la pantalla *Review deployments* de una corrida del CD esperando la aprobación de `prod`. La configuración de *required reviewers* vive en GitHub (Settings → Environments), no en el código, así que la captura es la única prueba de que existe.
+La aprobación de producción: el CD queda esperando en *Review deployments* con Dev y Test ya desplegados y probados. La configuración de *required reviewers* vive en GitHub (Settings → Environments), no en el código, así que estas capturas son la prueba de que existe:
+
+![CD esperando la aprobación de prod](evidencia/cd/2026124_cd-workflow-despliegue-aprobacion-produccion.webp.png)
+
+![Environment prod con regla de protección](evidencia/infra/arquitectura/2026124_entornoscon-prod-protegido.png)
 
 ### 2.4 Pipeline reproducible y definido como código
 
@@ -308,9 +313,13 @@ Las imágenes se publican en **Amazon ECR**, el registro privado de AWS. Hay un 
 | Política de limpieza (últimas 10) | No acumula imágenes viejas pero permite volver a versiones anteriores |
 | Un solo ECR para los 3 ambientes (`infra/shared/`) | Es lo que permite *build once, promote many* |
 
-**Evidencia:** mail recibido por un hallazgo del escaneo de ECR: [`docs/evidencia/infra/2026-11-27_lambda_mail-ecr.png`](evidencia/infra/2026-11-27_lambda_mail-ecr.png).
+**Evidencia:** mail recibido por un hallazgo del escaneo de ECR: [`docs/evidencia/infra/monitoreo/2026-11-27_lambda_mail-ecr.png`](evidencia/infra/monitoreo/2026-11-27_lambda_mail-ecr.png).
 
-⚠️ **PENDIENTE (recomendado):** captura de la consola de ECR con los 6 repositorios y las imágenes etiquetadas con el SHA. Necesita AWS.
+Los 6 repositorios en ECR, con tags inmutables y cifrado AES-256, y las imágenes etiquetadas con el SHA del commit:
+
+![Repositorios de ECR](evidencia/infra/terraform/2026125-repositorios-ecr.png)
+
+![Imágenes con tag por SHA](evidencia/infra/terraform/2026124_mismos-sha-entornos.png)
 
 ### 3.3 Orquestación en la nube: Amazon ECS Fargate
 
@@ -343,20 +352,18 @@ Diagramas de la arquitectura, del despliegue gradual y de los tres ambientes: [`
 - Corrida #13 del CD: los 6 servicios desplegados y verificados en Dev, Test y Prod (`aws ecs wait services-stable` + verificación de versión + Newman).
 - URLs de los tres ambientes: [`docs/evidencia/cd/20261130_3_ambientes_antes.png`](evidencia/cd/20261130_3_ambientes_antes.png).
 
-⚠️ **PENDIENTE (necesita AWS):** las capturas que [`docs/infra/despliegue-ecs.md`](infra/despliegue-ecs.md) referencia y todavía no están en el repo: los 6 servicios corriendo en la consola de ECS, la tienda con productos, una orden creada y el panel de admin.
+Los tres clusters y los 6 servicios corriendo en prod:
+
+![Clusters de ECS](evidencia/infra/terraform/2026125-clusters.png)
+
+![Los 6 servicios corriendo en ECS (prod)](evidencia/infra/terraform/2026125-cluster-servicios-ecs-prod.png)
+
+Más capturas (tienda, orden creada, panel de admin y logs) en [`docs/infra/despliegue-ecs.md`](infra/despliegue-ecs.md#evidencia).
 
 ---
 
 ## Pendientes
 
-Lo que falta para que estas tres secciones queden completas. **Ninguno es de código**: son capturas.
-
-| # | Qué falta | Sección | ¿Necesita AWS? | Archivo sugerido |
-|---|---|---|---|---|
-| 1 | Captura del tablero al **cierre** (sin tareas abiertas) | 1.2 | No | `docs/tablero/04_tablero_cierre.png` |
-| 2 | Corrida #13 del CD en Actions (Dev → Test → Prod en verde) | 2.1 | No | `docs/evidencia/cd/2026-11-30_actions_cd-3-ambientes-verde.png` |
-| 3 | *Review deployments* esperando la aprobación de prod | 2.3 | No (sí para que el deploy termine) | `docs/evidencia/cd/<fecha>_actions_aprobacion-prod.png` |
-| 4 | Consola de ECR con los 6 repos e imágenes con tag SHA | 3.2 | Sí | `docs/evidencia/infra/<fecha>_ecr_repositorios.png` |
-| 5 | Consola de ECS con los 6 servicios corriendo, tienda, orden y admin | 3.3 | Sí | Los nombres que ya usa `docs/infra/despliegue-ecs.md` |
-
-Cuando se agregue cada captura, cambiar el aviso ⚠️ **PENDIENTE** de su sección por la imagen (`![descripción](ruta)`).
+| Qué falta | Sección | Archivo |
+|---|---|---|
+| Captura del tablero al **cierre** (sin tareas abiertas) | 1.2 | `docs/tablero/04_tablero_cierre.png` |

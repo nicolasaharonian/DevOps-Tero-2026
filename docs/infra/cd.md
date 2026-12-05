@@ -47,3 +47,25 @@ flowchart LR
 **Qué versión corre en cada ambiente:** pestaña *Deployments* del repo (cada ambiente muestra su último deploy y su URL), el resumen de cada corrida del CD, o `terraform output image_tag` en el workspace del ambiente.
 
 **Rollback a una versión anterior:** volver a correr el job del ambiente en una corrida vieja del CD (re-run del job `Dev`, `Test` o `Prod` de esa corrida) o, a mano, `terraform apply -var-file=envs/<env>.tfvars -var="image_tag=<sha viejo>"`.
+
+## Evidencia
+
+Corrida del CD esperando la aprobación de prod (*Review deployments*), con Dev y Test ya desplegados y probados:
+
+![CD esperando aprobación de prod](../evidencia/cd/2026124_cd-workflow-despliegue-aprobacion-produccion.webp.png)
+
+La misma corrida después de aprobar: Dev → Test → Prod en verde:
+
+![CD completo en verde](../evidencia/cd/2026125_cd-workflow-despliegue-despues-aprobacion-produccion.png)
+
+El ambiente `prod` con su regla de protección (*required reviewers*):
+
+![Environments de GitHub con prod protegido](../evidencia/infra/arquitectura/2026124_entornoscon-prod-protegido.png)
+
+La versión que corre en cada ambiente, visible en el pie de la tienda:
+
+![Versión en dev](../evidencia/testing/funcional/20261130_testing-version-do-dev.png)
+
+![Versión en test](../evidencia/testing/funcional/20261130_testing-version-dos-test.png)
+
+![Versión en prod](../evidencia/testing/funcional/20261130_testing-version-dos-prod.png)
