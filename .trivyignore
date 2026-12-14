@@ -2,24 +2,15 @@
 # Cada excepción tiene un motivo y una fecha de vencimiento (exp:).
 # Pasada esa fecha, Trivy vuelve a reportar la vulnerabilidad y el pipeline
 # se bloquea, lo que obliga a revisarla.
- 
-# zlib1g y libzstd1 en gcr.io/distroless/nodejs22-debian13 (ui, admin, checkout)
-# Motivo: Debian ya publicó las versiones corregidas (deb13u1), pero Google
-# todavía no reconstruyó la imagen distroless. Distroless no tiene gestor de
-# paquetes, así que no se puede aplicar el parche dentro de la imagen.
-# Revisado el 01/12/2026: la imagen más reciente sigue con las versiones viejas.
-# CVE-2026-76844 (zlib1g) ya no aparece: se quitó.
-# libzstd1 también afecta a carts (python:3.12-slim); ahí lo corrige el
-# apt-get upgrade del Dockerfile cuando se reconstruye sin caché.
-# Acción: revisar al vencer si distroless publicó la imagen corregida.
-CVE-2026-85091 exp:2026-12-15
-CVE-2026-124851 exp:2026-12-15
- 
-# libssl3t64 (OpenSSL) en gcr.io/distroless/nodejs22-debian13 (ui, admin, checkout)
-# Motivo: Debian ya publicó la versión corregida (3.5.10-1~deb13u1), pero Google
-# todavía no reconstruyó la imagen distroless, que trae 3.5.9-1~deb13u1.
-# Distroless no tiene gestor de paquetes: no se puede parchear dentro de la imagen.
-# Detectado el 05/12/2026 en el CI del PR #73.
-# Acción: revisar al vencer si distroless publicó la imagen corregida.
-CVE-2026-107494 exp:2026-12-19
-CVE-2026-124709 exp:2026-12-19
+#
+# Hoy no hay excepciones vigentes.
+#
+# Historial:
+# - 14/12/2026: se quitaron CVE-2026-85091 (zlib1g), CVE-2026-124851 (libzstd1),
+#   CVE-2026-107494 y CVE-2026-124709 (libssl3t64). Google reconstruyó
+#   gcr.io/distroless/nodejs22-debian13 (Debian 13.8) con las versiones
+#   corregidas: Trivy 0.57.0 da 0 HIGH/CRITICAL sobre esa imagen. En carts
+#   (python:3.12-slim) las corrige el apt-get upgrade del Dockerfile.
+# - 01/12/2026: venció la excepción de zlib1g (exp 22/11), se renovó y se
+#   agregó libzstd1. CVE-2026-76844 se quitó porque ya no aparecía.
+# - 05/12/2026: se agregaron las dos de OpenSSL (detectadas en el CI del PR #73).
