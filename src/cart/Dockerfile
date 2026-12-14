@@ -15,8 +15,10 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 # ---------- Etapa 2: ejecución ----------
 FROM python:3.12-slim AS runtime
-# Aplica los parches de seguridad publicados por Debian que la imagen base todavía no incluye
-RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
+# Aplica los parches de seguridad publicados por Debian que la imagen base todavía no incluye.
+# Si la caché de build reutiliza esta capa vieja, los parches nuevos no entran:
+# cambiar esta línea obliga a volver a correrla (14/12/2026: OpenSSL y glibc).
+RUN apt-get update && apt-get upgrade -y && apt-get clean && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 
